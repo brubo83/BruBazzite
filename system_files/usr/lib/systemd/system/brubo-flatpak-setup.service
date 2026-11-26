@@ -1,0 +1,13 @@
+[Unit]
+Description=Installa i Flatpak predefiniti di BruBazzite
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/brubo-flatpak-setup
+Restart=on-failure
+RestartSec=60
+
+[Install]
+WantedBy=multi-user.target

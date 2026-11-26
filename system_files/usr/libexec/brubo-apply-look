@@ -1,0 +1,29 @@
+#!/usr/bin/bash
+# Applica UNA VOLTA per utente l'aspetto predefinito di BruBazzite:
+# Breeze scuro (come Fedora KDE), icone Win11-black-dark, sfondo predefinito.
+# Vale sia per gli utenti nuovi sia per quelli già esistenti.
+# Dopo, ognuno è libero di cambiare tema e sfondo dalle Impostazioni di sistema.
+set -u
+STAMP="${XDG_STATE_HOME:-$HOME/.local/state}/brubo/look-v1"
+[[ -f "$STAMP" ]] && exit 0
+
+LNF=org.kde.breezedark.desktop
+ICONS=Win11-black-dark
+WALL=/usr/share/wallpapers/Crepuscolo   # pacchetto: KDE sceglie 16:9 o 21:9 in base allo schermo
+
+plasma-apply-lookandfeel -a "$LNF" || true
+if [[ -x /usr/libexec/plasma-changeicons ]]; then
+    /usr/libexec/plasma-changeicons "$ICONS" || true
+else
+    kwriteconfig6 --file kdeglobals --group Icons --key Theme "$ICONS"
+fi
+
+# Lo sfondo richiede plasmashell attivo: riprovo per qualche secondo
+for _ in $(seq 1 30); do
+    if plasma-apply-wallpaperimage "$WALL" &>/dev/null; then
+        mkdir -p "$(dirname "$STAMP")" && touch "$STAMP"
+        exit 0
+    fi
+    sleep 2
+done
+exit 1

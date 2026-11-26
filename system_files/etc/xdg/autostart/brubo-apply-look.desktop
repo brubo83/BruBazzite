@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Aspetto predefinito BruBazzite
+Exec=/usr/libexec/brubo-apply-look
+OnlyShowIn=KDE;
+NoDisplay=true
+X-KDE-autostart-phase=2
