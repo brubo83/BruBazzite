@@ -35,6 +35,15 @@ partendo dalle immagini ufficiali di Universal Blue.
 
 ### PC con Bazzite già installata
 
+Il modo più semplice è lo script che riconosce la scheda video e consiglia l'immagine giusta:
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/brubo83/BruBazzite/main/convert-to-brubazzite.sh
+bash convert-to-brubazzite.sh
+```
+
+Oppure, a mano:
+
 Scegli l'immagine in base alla scheda video e passaci sopra:
 
 ```bash
